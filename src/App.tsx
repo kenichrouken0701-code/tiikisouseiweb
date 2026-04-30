@@ -16,16 +16,16 @@ import {
 const LINKS = [
   {
     title: "地域創生アプリ ①",
-    subtitle: "営業・チーム状況の確認",
-    description: "日々の数字、進捗、達成状況をここから確認。",
+    subtitle: "まずは基礎基本を固めよう！",
+    description: "これができれば土台完璧！",
     url: "https://1-six-puce.vercel.app/",
     icon: BarChart3,
     label: "APP",
   },
   {
     title: "地域創生アプリ ②",
-    subtitle: "新店舗・白地リスト管理",
-    description: "新しい店舗情報や営業先リストを確認。",
+    subtitle: "ここができればベル振れる！",
+    description: "ここまでくれば立派なアポインター！",
     url: "https://tiikisousei2.vercel.app/",
     icon: Store,
     label: "APP",
@@ -33,15 +33,15 @@ const LINKS = [
   {
     title: "スプレッドシート ①",
     subtitle: "営業データベース",
-    description: "記録・集計・元データを確認する管理表。",
+    description: "アプリ①の記録はこちら！",
     url: "https://docs.google.com/spreadsheets/d/1qRzb4_nLFgh346BhwXOjmE9u9TZ65X2K3cT-hD-WlGk/edit?gid=0#gid=0",
     icon: Sheet,
     label: "SHEET",
   },
   {
     title: "スプレッドシート ②",
-    subtitle: "新店舗リスト",
-    description: "保存された白地リスト・店舗情報を確認。",
+    subtitle: "営業データベースレベル2",
+    description: "アプリ②の記録はこちら！",
     url: "https://docs.google.com/spreadsheets/d/1NHI_VzYk0WTMGY90PkCeS7aDqzBy5q9pVul7MXYzMlA/edit?gid=1994705356#gid=1994705356",
     icon: Map,
     label: "SHEET",
@@ -82,6 +82,34 @@ export default function App() {
         }}
       />
 
+      <motion.div
+        className="absolute top-16 left-10 w-32 h-32 rounded-full bg-blue-500/30 blur-3xl"
+        animate={{
+          x: [0, 35, 0],
+          y: [0, 25, 0],
+          scale: [1, 1.2, 1],
+        }}
+        transition={{
+          duration: 6,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      <motion.div
+        className="absolute bottom-20 right-10 w-40 h-40 rounded-full bg-yellow-300/30 blur-3xl"
+        animate={{
+          x: [0, -35, 0],
+          y: [0, -25, 0],
+          scale: [1, 1.25, 1],
+        }}
+        transition={{
+          duration: 7,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
       <main className="relative z-10 px-5 py-8 sm:px-8 lg:px-16 max-w-7xl mx-auto">
         <section className="text-center pt-8 pb-12">
           <motion.div
@@ -90,10 +118,6 @@ export default function App() {
             transition={{ duration: 0.5 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-yellow-300/30 text-sm mb-6 shadow-[0_0_30px_rgba(250,204,21,0.18)]"
           >
-            <span className="relative flex h-2 w-2 mr-1">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>
-            </span>
             <Sparkles size={16} className="text-yellow-300" />
             地域創生 Command Center
           </motion.div>
@@ -127,15 +151,14 @@ export default function App() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.22, duration: 0.55 }}
-            className="mt-5 text-white/75 text-base sm:text-lg max-w-2xl mx-auto font-medium"
+            className="mt-5 text-white/75 text-base sm:text-lg max-w-2xl mx-auto"
           >
             数字・リスト・行動・未来をここに集約。
-            <br />
             今日の一手は、この司令室から始まる。
           </motion.p>
         </section>
 
-        <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 pb-16">
+        <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 pb-10">
           {LINKS.map((item, index) => {
             const Icon = item.icon;
 
@@ -158,71 +181,67 @@ export default function App() {
                 }}
                 whileTap={{
                   scale: 0.95,
+                  boxShadow:
+                    "0 0 45px rgba(250, 204, 21, 0.85), 0 0 80px rgba(37, 99, 235, 0.5)",
                 }}
-                className="group relative rounded-3xl bg-white/5 border border-white/10 p-7 shadow-2xl backdrop-blur-xl overflow-hidden block"
+                className="group relative rounded-3xl bg-white/10 border border-white/15 p-6 shadow-2xl backdrop-blur-xl overflow-hidden"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-yellow-300/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                {/* Modern Shimmer Effect */}
+                <motion.div className="absolute inset-0 bg-gradient-to-br from-blue-500/25 via-transparent to-yellow-300/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
                 <motion.div
-                  className="absolute -inset-[100%] bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 pointer-events-none"
+                  className="absolute -inset-1 bg-gradient-to-r from-blue-500/0 via-yellow-300/40 to-blue-500/0 opacity-0 group-hover:opacity-100 blur-xl"
                   animate={{
-                    translateX: ["-100%", "200%"],
+                    x: ["-120%", "120%"],
                   }}
                   transition={{
-                    duration: 3,
+                    duration: 2.4,
                     repeat: Infinity,
                     ease: "linear",
-                    repeatDelay: 1,
                   }}
                 />
 
+                <motion.div
+                  className="absolute inset-0 opacity-0 group-active:opacity-100 bg-yellow-300/20"
+                  transition={{ duration: 0.12 }}
+                />
+
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-8">
+                  <div className="flex items-center justify-between mb-7">
                     <motion.div
-                      className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-400 text-white flex items-center justify-center shadow-lg transform group-hover:rotate-6 transition-transform duration-300"
+                      className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-yellow-300 text-black flex items-center justify-center shadow-[0_0_28px_rgba(250,204,21,0.35)]"
+                      whileHover={{ rotate: [0, -8, 8, 0] }}
+                      transition={{ duration: 0.4 }}
                     >
                       <Icon size={28} />
                     </motion.div>
 
-                    <span className="text-[10px] font-bold tracking-[0.2em] px-3 py-1 rounded-full bg-yellow-300/10 border border-yellow-300/20 text-yellow-300 uppercase">
+                    <span className="text-xs font-bold tracking-widest px-3 py-1 rounded-full bg-black/30 border border-yellow-300/25 text-yellow-200">
                       {item.label}
                     </span>
                   </div>
 
-                  <h2 className="text-2xl font-black mb-1 group-hover:text-yellow-300 transition-colors">{item.title}</h2>
+                  <h2 className="text-2xl font-black mb-2">{item.title}</h2>
 
-                  <p className="text-blue-300 text-sm font-bold mb-4">
+                  <p className="text-yellow-200 font-bold mb-3">
                     {item.subtitle}
                   </p>
 
-                  <p className="text-white/50 text-sm leading-relaxed mb-10 min-h-[3rem]">
+                  <p className="text-white/65 text-sm leading-relaxed mb-7">
                     {item.description}
                   </p>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-white/5 group-hover:border-yellow-300/20 transition-colors">
-                    <span className="font-black text-xs tracking-widest text-white/40 group-hover:text-yellow-300 transition-colors">
-                      ACCESS SYSTEM
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-white group-hover:text-yellow-200 transition">
+                      開く
                     </span>
 
-                    <div className="p-2 rounded-full bg-white/5 group-hover:bg-yellow-300 group-hover:text-black transition-all">
-                      <ExternalLink size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </div>
+                    <ExternalLink className="group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-yellow-300 transition" />
                   </div>
                 </div>
               </motion.a>
             );
           })}
         </section>
-
-        <footer className="mt-10 pb-12 text-center">
-            <div className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-white/5 border border-white/10">
-                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-white/40 text-[10px] font-black tracking-widest uppercase">
-                  System Online • Ready for Operations
-                </span>
-            </div>
-        </footer>
       </main>
     </div>
   );
